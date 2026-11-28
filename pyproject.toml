@@ -5,7 +5,7 @@
 # src/tidymate_core/_version.py (see [tool.hatch.version] below).
 
 [build-system]
-requires = ["hatchling>=1.25"]
+requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
