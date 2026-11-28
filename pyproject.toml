@@ -31,16 +31,16 @@ classifiers = [
 dependencies = [
   # `regex` is the only way to put a hard timeout on a user-supplied pattern;
   # the stdlib `re` module cannot do it. No network capability is involved.
-  "regex>=2024.0",
-  "send2trash>=1.8",
-  "typer>=0.12,<1.0",
+  "regex>=2026.11.24",
+  "send2trash>=2.2.0",
+  "typer>=0.29.2,<1.0",
 ]
 
 [project.optional-dependencies]
 gui = [
   # Essentials ships QtCore/QtGui/QtWidgets, which is all this app uses. The full
   # PySide6 wheel also drags in QtWebEngine and other unused megabytes.
-  "PySide6-Essentials>=6.7,<7",
+  "PySide6-Essentials>=6.12.0,<7",
 ]
 dev = [
   "build>=1.2",
