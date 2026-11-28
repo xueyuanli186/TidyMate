@@ -1,0 +1,57 @@
+name: CodeQL
+
+# 静态代码扫描。TidyMate 的全部价值在于"不毁用户文件"，所以重点关注的不是
+# 通用漏洞，而是路径拼接、路径穿越、注入这类能绕开安全闸门的模式。
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # 每周一 03:00 UTC（北京时间 11:00）跑一次，捕捉上游规则更新后的新发现。
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: analyze (python)
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    permissions:
+      # 只有这个 job 需要写安全事件，其余保持只读。
+      security-events: write
+      contents: read
+      actions: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install project (so imports resolve during analysis)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,gui]"
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: python
+          queries: security-and-quality
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:python"
