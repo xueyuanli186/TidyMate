@@ -1,0 +1,44 @@
+version: 2
+
+# 依赖自动更新。TidyMate 的运行时依赖刻意保持极少，但每一个都会进入
+# PyInstaller 打包产物和 MSI 安装包，所以补丁必须能被及时看到。
+updates:
+  # Python 依赖：pyproject.toml 里的 dependencies / dev / gui 三组。
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    groups:
+      # 开发工具链一起升，避免每个 linter 单独开一条 PR。
+      dev-tooling:
+        patterns:
+          - "ruff"
+          - "mypy"
+          - "pytest*"
+          - "hypothesis"
+          - "build"
+      # 运行时依赖是安全敏感面，单独成组，PR 更像一次可审阅的变更。
+      runtime:
+        patterns:
+          - "regex"
+          - "send2trash"
+          - "typer"
+          - "PySide6*"
+
+  # CI 里用到的 actions。浮动 tag（@v4）不锁提交，这里让 Dependabot 盯住。
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci"
