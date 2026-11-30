@@ -31,9 +31,9 @@ classifiers = [
 dependencies = [
   # `regex` is the only way to put a hard timeout on a user-supplied pattern;
   # the stdlib `re` module cannot do it. No network capability is involved.
-  "regex>=2026.11.24",
+  "regex>=2026.11.25",
   "send2trash>=2.2.0",
-  "typer>=0.29.2,<1.0",
+  "typer>=0.29.3,<1.0",
 ]
 
 [project.optional-dependencies]
